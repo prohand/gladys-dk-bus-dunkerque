@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - First version of the DK'Bus Dunkerque integration, created from the Gladys JavaScript template.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices (weather station, switch, light, plug, motion sensor, camera), the Open-Meteo example and their actions, scene entries and widget.
 
-[Unreleased]: https://github.com/prohand/gladys-dk-bus-dunkerque/commits/main
+[Unreleased]: https://github.com/prohand/gladys-dk-bus-dunkerque/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-dk-bus-dunkerque/releases/tag/v1.1.0
