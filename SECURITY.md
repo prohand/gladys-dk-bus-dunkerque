@@ -26,6 +26,10 @@ once users can update.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+The integration handles no secret of its own: the DK'Bus real-time feed it reads
+is public open data, queried with the public `open-data` key.
+
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+the third-party services this integration talks to (the DK'Bus real-time
+server run by enRoute for the Communauté urbaine de Dunkerque).

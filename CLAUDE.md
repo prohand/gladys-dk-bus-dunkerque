@@ -31,16 +31,23 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          starts the SDK: registerIntegration() then connect()
+src/app.js                        SDK wiring: every handler (poll, actions, scenes, widgets, config)
+src/siri.js                       DK'Bus SIRI client (SOAP, open-data key) and XML parsing
+src/stops.js                      `stops` config parsing + stop catalog (search, names)
+src/departures.js                 departure selection, formatting, per-stop read cache
+src/tracker.js                    scene triggers fired once per journey
+src/runtime.js                    shared services (SIRI client, catalog, cache, trackers)
+src/devices/index.js              followed stops -> devices, poll dispatcher
+src/devices/busStop.js            the followed-stop device (features, states, onPoll)
+src/actions.js                    manifest `actions` (find_stops, test_connection)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
+src/i18n.js                       { en, fr, de, es } helpers for the texts the code shows
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/en.md, docs/fr.md, de, es    user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake SIRI server (test/helpers.js)
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
