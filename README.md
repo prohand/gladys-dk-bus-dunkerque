@@ -1,12 +1,14 @@
 # DK'Bus Dunkerque
 
-Réseau de Dunkerque
+Real-time next departures of the DK'Bus buses (Dunkerque, France) at your stops, in Gladys: one device per followed stop (minutes before the next bus, line, destination, delay), scene triggers (bus approaching, departure delayed or cancelled), a "next departure" scene action and a departure-board dashboard widget.
 
-_Intégration DK'Bus Dunkerque pour Gladys Assistant._
+_Prochains passages en temps réel des bus DK'Bus à vos arrêts de Dunkerque, dans Gladys._
+
+Data: the DK'Bus real-time open data (SIRI feed, public `open-data` key) published on the [French national access point](https://transport.data.gouv.fr/datasets/offre-de-transports-reseau-dk-bus-de-la-communaute-urbaine-de-dunkerque-gtfs). No account needed. Not affiliated with DK'Bus.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-dk-bus-dunkerque/issues).
+> Status: first version, awaiting its first release. Follow the progress in the [issues](https://github.com/prohand/gladys-dk-bus-dunkerque/issues).
 
 ## Install
 

@@ -1,21 +1,58 @@
 # DK'Bus Dunkerque
 
-DK'Bus Dunkerque-Integration für Gladys Assistant.
+Die nächsten Abfahrten der **DK'Bus**-Busse (Netz der Communauté urbaine de Dunkerque, Frankreich) an Ihren Haltestellen in Echtzeit, in Gladys: Minuten bis zum nächsten Bus, Linie, Ziel, Verspätung, Ausfälle.
+
+Die Integration liest die **offenen Echtzeitdaten** von DK'Bus (SIRI-Feed, veröffentlicht auf dem [französischen nationalen Zugangspunkt transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/offre-de-transports-reseau-dk-bus-de-la-communaute-urbaine-de-dunkerque-gtfs)). Kein Konto, kein Schlüssel: Gladys braucht nur einen Internetzugang.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
+1. Öffnen Sie in Gladys **Integrationen** und dann den Store der externen Integrationen.
 2. Suchen Sie **DK'Bus Dunkerque** und klicken Sie auf **Installieren**.
 3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Reiter **Konfiguration** der Integration.
+
+1. **Finden Sie den Code Ihrer Haltestellen.** Geben Sie einen Haltestellennamen (z. B. `Gare`) in die Schaltfläche **Haltestelle suchen** ein: Die Integration antwortet mit den passenden Codes und ihren Linien, zum Beispiel `GARE2A: DUNKERQUE GARE [C1, C2, C3, C4]`. Eine Haltestelle hat **einen Code pro Richtung** (`GARE2A` auf der einen Straßenseite, `GARE2R` auf der anderen): Wählen Sie den Ihrer Fahrtrichtung.
+2. **Zu verfolgende Haltestellen**: Geben Sie die Codes durch Kommas getrennt ein, zum Beispiel `GARE2A, 110R1A`. Fügen Sie `:LINIE` hinzu, um an dieser Haltestelle nur eine Linie zu verfolgen: `GARE2A:C1`. Jeder Eintrag wird ein Gerät.
+3. Passen Sie bei Bedarf an:
+   - **Hinweis „Bus naht“**: Der Szenen-Auslöser wird ausgelöst, wenn ein Bus innerhalb dieser Minuten fällig ist (Standard 5);
+   - **Verspätungsschwelle**: Mindestverspätung in Minuten für den Auslöser „Abfahrt verspätet“ (Standard 5);
+   - **Aktualisierungsintervall**: wie oft jede Haltestelle gelesen wird, in Sekunden (Standard 60, mindestens eine Minute).
+4. Speichern Sie und klicken Sie dann auf **Verbindung testen**: Die Integration prüft den Echtzeitserver und jede verfolgte Haltestelle (`unbekannter Code` weist auf einen Tippfehler hin).
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Öffnen Sie den Reiter **Erkennung**: Jede verfolgte Haltestelle erscheint dort, fügen Sie sie hinzu. Ihre Funktionen, bei jeder Aktualisierung neu gelesen:
+
+| Funktion             | Inhalt                                               |
+| -------------------- | ---------------------------------------------------- |
+| Next departure       | Minuten bis zur nächsten erreichbaren Abfahrt        |
+| Next line            | Linie dieser Abfahrt (`C1`, `15`…)                   |
+| Next destination     | ihr Ziel                                             |
+| Next departure time  | ihre erwartete Uhrzeit (`07:03`), Ortszeit Dunkerque |
+| Next departure delay | ihre Verspätung in Minuten (negativ, wenn verfrüht)  |
+| Following departure  | Minuten bis zur darauffolgenden Abfahrt              |
+
+Entfallene Abfahrten werden für „nächste Abfahrt“ übersprungen. Wenn kein Bus mehr angekündigt ist (nachts), zeigen die Texte `-` und die Minuten behalten ihren letzten Wert.
+
+## Szenen und Dashboards
+
+**Szenen-Auslöser** (nach Haltestelle filterbar):
+
+- **Bus naht**: Ein Bus ist an der Haltestelle innerhalb der eingestellten Minuten fällig. Variablen: Name der Haltestelle, Linie, Ziel, Minuten bis zur Abfahrt, erwartete Uhrzeit, Verspätung.
+- **Abfahrt verspätet**: Eine Abfahrt ist mindestens um die eingestellte Schwelle verspätet. Variablen: Name der Haltestelle, Linie, Ziel, Verspätung, planmäßige Uhrzeit, erwartete Uhrzeit, Minuten bis zur Abfahrt.
+- **Abfahrt entfällt**: Eine angekündigte Abfahrt entfällt. Variablen: Name der Haltestelle, Linie, Ziel, planmäßige Uhrzeit.
+
+Jeder Bus löst jedes Ereignis nur einmal aus.
+
+**Szenen-Aktion** — **Nächste Abfahrt abrufen**: liest eine verfolgte Haltestelle live und liefert die nächste noch erreichbare Abfahrt. Felder: die Haltestelle, eine Linie (optional), der Fußweg zur Haltestelle (früher abfahrende Busse werden übersprungen). Ergebnisse: `found` (Abfahrt gefunden), Linie, Ziel, Minuten, erwartete Uhrzeit, Verspätung. Beispiel: „werktags um 7:30, wenn der nächste C1 mehr als 5 Minuten Verspätung hat, schicke mir eine Nachricht“.
+
+**Dashboard-Widget** — **Nächste Abfahrten**: Wählen Sie in seinen Einstellungen eine verfolgte Haltestelle. Es zeigt die Minuten bis zum nächsten Bus (live), die Liste der nächsten Abfahrten mit Verspätung oder Ausfall und eine Schaltfläche **Aktualisieren**.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/prohand/gladys-dk-bus-dunkerque/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/prohand/gladys-dk-bus-dunkerque/issues).
+
+Diese Integration wird weder von DK'Bus noch von der Communauté urbaine de Dunkerque herausgegeben oder unterstützt; die Zeiten stammen aus deren offenen Daten, ohne Gewähr.

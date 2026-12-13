@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00a0b0"/>
+      <stop offset="1" stop-color="#005b7f"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e3f3f6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background: sea-blue gradient, with the dunes and the sea of the coast -->
+  <rect width="800" height="534" fill="url(#sky)"/>
+  <path d="M0 440 C 140 410 260 455 400 432 C 540 410 660 450 800 425 L800 534 L0 534 Z" fill="#004a69" opacity="0.55"/>
+  <path d="M0 470 C 160 450 300 490 450 468 C 600 448 700 480 800 462 L800 534 L0 534 Z" fill="#f2c94c" opacity="0.9"/>
+
+  <!-- Title -->
+  <text x="400" y="92" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="68" font-weight="bold" fill="#ffffff">DK'Bus Dunkerque</text>
+  <text x="400" y="138" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#d9f4f7">Prochains passages en temps réel</text>
+
+  <!-- Bus pictogram -->
+  <g transform="translate(110 200)">
+    <rect x="0" y="0" width="420" height="190" rx="34" fill="url(#body)"/>
+    <rect x="0" y="128" width="420" height="22" fill="#00a0b0"/>
+    <rect x="22" y="22" width="92" height="76" rx="12" fill="#1d3557"/>
+    <rect x="128" y="22" width="78" height="76" rx="12" fill="#1d3557"/>
+    <rect x="220" y="22" width="78" height="76" rx="12" fill="#1d3557"/>
+    <rect x="312" y="22" width="88" height="76" rx="12" fill="#1d3557"/>
+    <rect x="336" y="104" width="52" height="86" rx="8" fill="#9fd8e0"/>
+    <rect x="30" y="160" width="36" height="12" rx="6" fill="#f2c94c"/>
+    <circle cx="96" cy="194" r="34" fill="#1d3557"/>
+    <circle cx="96" cy="194" r="14" fill="#cfd8dc"/>
+    <circle cx="324" cy="194" r="34" fill="#1d3557"/>
+    <circle cx="324" cy="194" r="14" fill="#cfd8dc"/>
+  </g>
+
+  <!-- Stop sign with a clock: the next departure -->
+  <g transform="translate(600 170)">
+    <rect x="34" y="96" width="14" height="190" fill="#e0e6ea"/>
+    <circle cx="41" cy="70" r="74" fill="#ffffff"/>
+    <circle cx="41" cy="70" r="62" fill="#f2c94c"/>
+    <circle cx="41" cy="70" r="50" fill="#ffffff"/>
+    <path d="M41 70 L41 36" stroke="#1d3557" stroke-width="9" stroke-linecap="round"/>
+    <path d="M41 70 L66 84" stroke="#1d3557" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="41" cy="70" r="7" fill="#1d3557"/>
+  </g>
+
+  <!-- Departure badge -->
+  <g transform="translate(560 404)">
+    <rect x="0" y="0" width="180" height="50" rx="25" fill="#1d3557"/>
+    <text x="90" y="34" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff">C1 · 3 min</text>
+  </g>
+
+  <text x="40" y="508" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1d3557">Gladys Assistant</text>
+</svg>
