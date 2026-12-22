@@ -1,6 +1,6 @@
 {
   "name": "gladys-dk-bus-dunkerque",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Gladys Assistant integration: real-time DK'Bus (Dunkerque) bus departures at your stops.",
   "type": "module",
